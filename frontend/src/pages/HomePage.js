@@ -98,7 +98,7 @@ const HomePage = () => {
       <div className="flex min-h-screen items-center justify-center bg-paper">
         <div className="flex flex-col items-center gap-4 border border-ink bg-paper p-10">
           <div className="h-10 w-10 animate-spin border-4 border-ink border-t-transparent" />
-          <p className="label-meta text-neutral-500">Fetching today's lots…</p>
+          <p className="label-meta text-neutral-500">Loading auctions...</p>
         </div>
       </div>
     );
@@ -108,12 +108,12 @@ const HomePage = () => {
   const filteredAuctions = getFilteredAuctions();
 
   const filters = [
-    { key: 'all', label: 'All Lots', count: auctions.length },
-    { key: 'live', label: 'Live Bidding', count: stats.liveAuctions },
+    { key: 'all', label: 'All', count: auctions.length },
+    { key: 'live', label: 'Live', count: stats.liveAuctions },
     ...(user
       ? [
-        { key: 'participated', label: 'Your Bids', count: stats.participated },
-        { key: 'winning', label: 'You Lead', count: stats.winning },
+        { key: 'participated', label: 'My Bids', count: stats.participated },
+        { key: 'winning', label: 'Winning', count: stats.winning },
       ]
       : []),
   ];
@@ -121,33 +121,32 @@ const HomePage = () => {
   return (
     <div className="min-h-screen bg-paper pb-16 text-ink">
       <div className="mx-auto max-w-screen-xl px-4 py-10">
-        {/* Section head */}
         <div className="mb-8 flex flex-col justify-between gap-4 border-b-4 border-double border-ink pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="label-meta text-neutral-500">Section A — The Marketplace</p>
+            <p className="label-meta text-neutral-500">Marketplace</p>
             <h1 className="mt-2 font-serif text-4xl font-black tracking-tight lg:text-5xl">
-              Today's Auction Ledger
+              Auctions
             </h1>
           </div>
           <p className="label-meta text-neutral-500">
-            Live bidding room — WebSocket wire active
+            Real-time live bidding
           </p>
         </div>
 
         {/* Stats ledger — collapsed borders */}
         <div className="mb-10 grid grid-cols-1 border-l border-t border-ink sm:grid-cols-3">
           <StatCard
-            title="Live Lots"
+            title="Live Auctions"
             value={stats.liveAuctions}
             icon={<Gavel size={20} strokeWidth={1.5} />}
           />
           <StatCard
-            title="You Participated"
+            title="You Bid On"
             value={stats.participated}
             icon={<Users size={20} strokeWidth={1.5} />}
           />
           <StatCard
-            title="You Lead"
+            title="You're Winning"
             value={stats.winning}
             icon={<Trophy size={20} strokeWidth={1.5} />}
           />
@@ -179,9 +178,9 @@ const HomePage = () => {
           ) : (
             <div className="col-span-full border border-ink bg-paper py-20 text-center">
               <Gavel size={40} strokeWidth={1.5} className="mx-auto mb-4 text-neutral-400" />
-              <p className="font-serif text-xl font-bold">No lots under this heading.</p>
+              <p className="font-serif text-xl font-bold">No auctions found.</p>
               <p className="label-meta mt-2 text-neutral-500">
-                Be the first to print a listing
+                Be the first to create one
               </p>
             </div>
           )}

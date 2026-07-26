@@ -46,9 +46,9 @@ const EditAuctionModal = ({ auction, onClose, onSave }) => {
 
         <div className="mb-6">
           <p className="font-mono text-xs uppercase tracking-widest text-editorial font-semibold">
-            Admin Edit Mode
+            Editing Auction
           </p>
-          <h2 className="font-serif text-2xl font-black mt-1">Edit Auction Lot</h2>
+          <h2 className="font-serif text-2xl font-black mt-1">Edit Auction</h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -265,7 +265,7 @@ const AdminPage = () => {
           <AlertCircle size={40} className="mx-auto mb-4 text-editorial" />
           <h2 className="font-serif text-2xl font-bold">Access Denied</h2>
           <p className="mt-2 text-sm text-neutral-600">
-            You must be logged in as an Administrator to access this desk.
+            You must be logged in as an Administrator to access this page.
           </p>
           <Link to="/login" className="btn-primary mt-6 inline-block">
             Login as Admin
@@ -283,37 +283,37 @@ const AdminPage = () => {
           <div>
             <div className="flex items-center gap-2 text-editorial">
               <ShieldCheck size={20} />
-              <span className="font-mono text-xs uppercase tracking-widest font-semibold">Administrator Desk</span>
+              <span className="font-mono text-xs uppercase tracking-widest font-semibold">Admin Panel</span>
             </div>
             <h1 className="mt-2 font-serif text-4xl font-black tracking-tight">
-              Full System Control Panel
+              System Control
             </h1>
           </div>
           <p className="label-meta text-neutral-500">
-            Admin Byline: <span className="font-bold text-ink">{user.username}</span>
+            Logged in as: <span className="font-bold text-ink">{user.username}</span>
           </p>
         </div>
 
         {/* Notifications */}
         {message && (
           <div className="mb-6 border border-emerald-600 bg-emerald-50 p-4 text-emerald-800 font-sans text-sm">
-            ✅ {message}
+            {message}
           </div>
         )}
         {error && (
           <div className="mb-6 border border-rose-600 bg-rose-50 p-4 text-rose-800 font-sans text-sm">
-            ❌ {error}
+            {error}
           </div>
         )}
 
         {/* Stats Grid */}
         <div className="mb-10 grid grid-cols-1 sm:grid-cols-4 border-l border-t border-ink">
           <div className="border-r border-b border-ink p-6 bg-paper">
-            <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">Total Lots</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">Total Auctions</p>
             <p className="font-serif text-4xl font-black mt-2">{auctions.length}</p>
           </div>
           <div className="border-r border-b border-ink p-6 bg-paper">
-            <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">Live Bidding</p>
+            <p className="font-mono text-xs uppercase tracking-widest text-neutral-500">Live</p>
             <p className="font-serif text-4xl font-black mt-2 text-emerald-700">
               {auctions.filter((a) => !a.isFinished).length}
             </p>
@@ -338,7 +338,7 @@ const AdminPage = () => {
               activeTab === 'auctions' ? 'bg-ink text-paper' : 'bg-paper text-ink hover:bg-neutral-100'
             }`}
           >
-            🔨 Auction Lots ({auctions.length})
+            Auctions ({auctions.length})
           </button>
           <button
             onClick={() => setActiveTab('users')}
@@ -346,7 +346,7 @@ const AdminPage = () => {
               activeTab === 'users' ? 'bg-ink text-paper' : 'bg-paper text-ink hover:bg-neutral-100'
             }`}
           >
-            👥 Users ({users.length})
+            Users ({users.length})
           </button>
         </div>
 
@@ -356,12 +356,12 @@ const AdminPage = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-ink bg-neutral-100 font-mono text-xs uppercase tracking-widest">
-                  <th className="p-4">Lot Title</th>
+                  <th className="p-4">Title</th>
                   <th className="p-4">Current Price</th>
                   <th className="p-4">Seller</th>
                   <th className="p-4">End Date</th>
                   <th className="p-4">Status</th>
-                  <th className="p-4 text-right">Admin Controls</th>
+                  <th className="p-4 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -443,11 +443,11 @@ const AdminPage = () => {
                     <td className="p-4">
                       {u.isAdmin ? (
                         <span className="font-mono text-xs bg-purple-100 text-purple-900 border border-purple-800 px-2 py-1 uppercase font-bold">
-                          🛡️ Admin
+                          Admin
                         </span>
                       ) : (
                         <span className="font-mono text-xs bg-neutral-200 text-neutral-800 px-2 py-1 uppercase">
-                          Standard
+                          User
                         </span>
                       )}
                     </td>

@@ -1,12 +1,5 @@
 import React from 'react';
 
-/**
- * Newsprint Ticker — horizontal scrolling crawl on an ink bar.
- * Mimics a breaking-news / stock-ticker strip. Pure CSS marquee
- * (GPU-accelerated transform), content duplicated for a seamless loop.
- *
- * items: array of strings (or React nodes) to scroll.
- */
 const Ticker = ({ items = [], className = '' }) => {
     const sequence = [...items, ...items];
 

@@ -17,30 +17,30 @@ import {
 } from 'lucide-react';
 
 const TICKER_ITEMS = [
-  'Breaking: Vintage Rolex Submariner closes at ₹4.5L',
-  'Live Now: 128 lots on the block',
-  'Socket.IO wires bids in under 100ms',
-  'Extra! Extra! New listings every hour',
-  'Verified winners declared automatically',
-  'No reserve auctions ending tonight',
+  'Vintage Rolex Submariner closes at ₹4.5L',
+  'Live Now: 128 auctions happening right now',
+  'Real-time bids in under 100ms',
+  'New listings added every hour',
+  'Winners declared automatically',
+  'Auctions ending tonight',
 ];
 
 const FAQS = [
   {
     q: 'How does real-time bidding work?',
-    a: 'Every bid travels over a live WebSocket wire. The moment your bid lands in the newsroom, every screen following the lot updates instantly — no refresh, no delay.',
+    a: 'Every bid is sent instantly over a WebSocket connection. When you place a bid, everyone watching that auction sees it update immediately — no page refresh needed.',
   },
   {
-    q: 'What happens when an auction closes?',
-    a: 'The presses stop automatically at the printed end time. The highest verified bid is declared the winner and the result is set in ink on the ledger.',
+    q: 'What happens when an auction ends?',
+    a: 'The auction closes automatically at the set end time. The highest bid is declared the winner, and the result is shown to everyone.',
   },
   {
     q: 'Is my account secure?',
-    a: 'Yes. Credentials are hashed, sessions are sealed with JWT, and every bid is attributed to a verified byline. Forgery is not tolerated at this desk.',
+    a: 'Yes. Passwords are hashed, sessions are secured with JWT tokens, and every bid is linked to your account.',
   },
   {
-    q: 'Can I list my own items?',
-    a: 'Any subscriber can publish a lot. Set your opening bid, print the closing time, supply a photograph, and the floor is yours.',
+    q: 'Can I sell my own items?',
+    a: 'Anyone can create an auction. Set your starting bid, choose an end time, add a photo, and start receiving bids.',
   },
 ];
 
@@ -51,9 +51,8 @@ const HeroPage = () => {
 
   return (
     <div className="min-h-screen bg-paper text-ink">
-      {/* ================= MASTHEAD ================= */}
+      {/* ================= HEADER ================= */}
       <header className="border-b-4 border-double border-ink">
-        {/* Nameplate */}
         <div className="mx-auto flex max-w-screen-xl items-center justify-between px-4 py-4">
           <Link to="/" className="flex items-center gap-3" aria-label="BidNow home">
             <Logo size={18} />
@@ -67,7 +66,7 @@ const HeroPage = () => {
               to="/auctions"
               className="px-4 py-2 font-sans text-xs font-semibold uppercase tracking-widest transition-colors hover:text-editorial"
             >
-              Today's Lots
+              Auctions
             </Link>
             {user ? (
               <>
@@ -75,7 +74,7 @@ const HeroPage = () => {
                   to="/create"
                   className="px-4 py-2 font-sans text-xs font-semibold uppercase tracking-widest transition-colors hover:text-editorial"
                 >
-                  List Item
+                  Sell Item
                 </Link>
                 <button
                   onClick={logout}
@@ -93,7 +92,7 @@ const HeroPage = () => {
                   Login
                 </Link>
                 <Link to="/register" className="btn-primary ml-3 !min-h-0 px-5 py-2.5">
-                  Subscribe
+                  Sign Up
                 </Link>
               </>
             )}
@@ -118,7 +117,7 @@ const HeroPage = () => {
                 className="border-b border-divider px-4 py-3 font-sans text-xs font-semibold uppercase tracking-widest"
                 onClick={() => setMenuOpen(false)}
               >
-                Today's Lots
+                Auctions
               </Link>
               {user ? (
                 <>
@@ -127,8 +126,17 @@ const HeroPage = () => {
                     className="border-b border-divider px-4 py-3 font-sans text-xs font-semibold uppercase tracking-widest"
                     onClick={() => setMenuOpen(false)}
                   >
-                    List Item
+                    Sell Item
                   </Link>
+                  {user.isAdmin && (
+                    <Link
+                      to="/admin"
+                      className="border-b border-divider px-4 py-3 font-sans text-xs font-semibold uppercase tracking-widest"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      Admin Panel
+                    </Link>
+                  )}
                   <button
                     onClick={() => {
                       setMenuOpen(false);
@@ -153,7 +161,7 @@ const HeroPage = () => {
                     className="px-4 py-3 font-sans text-xs font-semibold uppercase tracking-widest text-editorial"
                     onClick={() => setMenuOpen(false)}
                   >
-                    Subscribe
+                    Sign Up
                   </Link>
                 </>
               )}
@@ -162,18 +170,17 @@ const HeroPage = () => {
         )}
       </header>
 
-      {/* ================= HERO — FRONT PAGE ================= */}
+      {/* ================= HERO SECTION ================= */}
       <section className="newsprint-texture border-b border-ink">
         <div className="mx-auto grid max-w-screen-xl grid-cols-1 lg:grid-cols-12">
-          {/* Lead story — 8 cols */}
           <div className="border-ink p-6 sm:p-10 lg:col-span-8 lg:border-r">
             <div className="mb-6 flex flex-wrap items-center gap-3">
               <Badge variant="live">
                 <Radio size={10} strokeWidth={2} aria-hidden="true" />
-                Live Wire
+                Live Bidding
               </Badge>
               <span className="label-meta text-neutral-500">
-                WebSocket Bidding Engine — Special Report
+                Real-time auction platform
               </span>
             </div>
 
@@ -181,31 +188,26 @@ const HeroPage = () => {
               BID IN REAL TIME. WIN WHAT YOU LOVE.
             </h1>
 
-            <p className="drop-cap mt-8 max-w-2xl text-justify font-body text-base leading-relaxed text-neutral-700 sm:text-lg">
-              The gavel falls faster than the ink dries. BidNow wires every offer
-              across a live socket the instant it is placed, turning the ancient
-              theater of the auction house into a morning edition you can hold in
-              your browser. Rare collectibles, fine electronics, and one-of-a-kind
-              lots — reported, bid, and won before your coffee cools.
+            <p className="mt-8 max-w-2xl font-body text-base leading-relaxed text-neutral-700 sm:text-lg">
+              BidNow sends every bid instantly over a live connection. Rare collectibles, electronics, and unique items — bid and win in real time.
             </p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <Link to="/auctions" className="btn-primary w-full sm:w-auto">
-                Read Today's Lots
+                Browse Auctions
                 <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </Link>
               {!user && (
                 <Link to="/register" className="btn-secondary w-full sm:w-auto">
-                  Become a Subscriber
+                  Sign Up
                 </Link>
               )}
             </div>
           </div>
 
-          {/* Sidebar — 4 cols */}
           <aside className="border-t border-ink lg:col-span-4 lg:border-t-0">
             <div className="border-b border-ink p-6">
-              <h2 className="label-meta text-neutral-500">The Bulletin Board</h2>
+              <h2 className="label-meta text-neutral-500">Features</h2>
               <div className="mt-4 space-y-4">
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center border border-ink">
@@ -213,7 +215,7 @@ const HeroPage = () => {
                   </span>
                   <div>
                     <p className="font-sans text-sm font-semibold">Instant Sync</p>
-                    <p className="font-mono text-xs text-neutral-500">Sub-100ms updates</p>
+                    <p className="font-mono text-xs text-neutral-500">Updates in under 100ms</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
@@ -237,30 +239,29 @@ const HeroPage = () => {
               </div>
             </div>
 
-            {/* Lot of the day */}
             <div className="p-6">
-              <h2 className="label-meta text-neutral-500">Lot of the Day</h2>
+              <h2 className="label-meta text-neutral-500">Featured Item</h2>
               <div className="hard-shadow-hover mt-4 border border-ink bg-paper">
                 <div className="relative aspect-[4/3] overflow-hidden border-b border-ink bg-neutral-200">
                   <div className="halftone pointer-events-none absolute inset-0 z-10 opacity-10" />
                   <img
                     src="/images/hero_artwork.png"
-                    alt="Featured auction lot — editorial illustration"
+                    alt="Featured auction item"
                     className="h-full w-full object-cover grayscale transition-all duration-300 hover:sepia-[50%]"
                     onError={(e) => {
                       e.target.style.display = 'none';
                     }}
                   />
                   <div className="absolute left-3 top-3 z-20">
-                    <Badge variant="live">On the Block</Badge>
+                    <Badge variant="live">Featured</Badge>
                   </div>
                 </div>
                 <div className="p-4">
                   <p className="font-serif text-lg font-bold leading-snug">
-                    Tonight's Featured Collection
+                    Featured Collection
                   </p>
                   <p className="label-meta mt-2 text-neutral-500">
-                    Fig. 1.1 — Current highest bid:
+                    Current highest bid:
                     <span className="text-editorial"> ₹45,000</span>
                   </p>
                 </div>
@@ -273,37 +274,34 @@ const HeroPage = () => {
       {/* ================= TICKER ================= */}
       <Ticker items={TICKER_ITEMS} />
 
-      {/* ================= HOW IT WORKS — INVERTED ================= */}
+      {/* ================= HOW IT WORKS ================= */}
       <section className="border-b border-ink bg-ink text-paper">
         <div className="mx-auto max-w-screen-xl px-4 py-16">
           <div className="mb-12 flex flex-col justify-between gap-4 border-b border-paper pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="label-meta text-neutral-400">Section B — Process</p>
+              <p className="label-meta text-neutral-400">How It Works</p>
               <h2 className="mt-2 font-serif text-4xl font-black tracking-tight lg:text-5xl">
-                How the Presses Run
+                Three Simple Steps
               </h2>
             </div>
-            <p className="label-meta text-neutral-400">
-              Three steps to the front page
-            </p>
           </div>
 
           <div className="grid grid-cols-1 border-l border-t border-paper md:grid-cols-3">
             {[
               {
                 n: '01',
-                title: 'Subscribe',
-                body: 'Register your byline. Thirty seconds of paperwork grants you a seat in every auction room we print.',
+                title: 'Create Account',
+                body: 'Sign up in seconds. Once registered, you can bid on any auction and sell your own items.',
               },
               {
                 n: '02',
                 title: 'Place Your Bid',
-                body: 'Watch the wire and strike. Your offer is telegraphed to every reader the moment it leaves your desk.',
+                body: 'Browse live auctions and place your bid. Your offer is sent to everyone in real time.',
               },
               {
                 n: '03',
-                title: 'Win the Lot',
-                body: 'When the clock runs out, the highest verified bid is set in ink. The lot is yours — no reprints.',
+                title: 'Win the Item',
+                body: 'When time runs out, the highest bid wins. The item is yours — simple and fast.',
               },
             ].map((step) => (
               <div
@@ -323,15 +321,15 @@ const HeroPage = () => {
         </div>
       </section>
 
-      {/* ================= MARKET DATA STRIP ================= */}
+      {/* ================= STATS ================= */}
       <section className="border-b border-ink bg-paper">
         <div className="mx-auto max-w-screen-xl px-4">
           <div className="grid grid-cols-2 border-l border-ink lg:grid-cols-4">
             {[
-              { k: '128', v: 'Lots on the block' },
-              { k: '100ms', v: 'Bid wire latency' },
-              { k: '24/7', v: 'Newsroom open' },
-              { k: '₹4.5L', v: 'Record hammer price' },
+              { k: '128', v: 'Active Auctions' },
+              { k: '100ms', v: 'Bid Speed' },
+              { k: '24/7', v: 'Always Open' },
+              { k: '₹4.5L', v: 'Highest Bid' },
             ].map((stat) => (
               <div
                 key={stat.v}
@@ -349,13 +347,13 @@ const HeroPage = () => {
 
       <Ornament className="mx-auto max-w-screen-xl px-4" />
 
-      {/* ================= FAQ — CORRECTIONS & CLARIFICATIONS ================= */}
+      {/* ================= FAQ ================= */}
       <section className="border-b border-ink">
         <div className="mx-auto max-w-screen-xl px-4 pb-16">
           <div className="mb-8 text-center">
-            <p className="label-meta text-neutral-500">Corrections & Clarifications</p>
+            <p className="label-meta text-neutral-500">FAQs</p>
             <h2 className="mt-2 font-serif text-4xl font-black tracking-tight lg:text-5xl">
-              Questions From Our Readers
+              Frequently Asked Questions
             </h2>
           </div>
 
@@ -397,25 +395,24 @@ const HeroPage = () => {
         </div>
       </section>
 
-      {/* ================= FINAL CTA — LATE EDITION ================= */}
+      {/* ================= FINAL CTA ================= */}
       <section className="newsprint-texture">
         <div className="mx-auto max-w-screen-xl px-4 py-20 text-center">
-          <Badge variant="ink" className="mx-auto">Late Edition</Badge>
+          <Badge variant="ink" className="mx-auto">Ready to Start?</Badge>
           <h2 className="mx-auto mt-6 max-w-3xl font-serif text-4xl font-black leading-[0.95] tracking-tighter sm:text-5xl lg:text-6xl">
-            THE GAVEL FALLS SOON. TAKE YOUR SEAT.
+            START BIDDING TODAY
           </h2>
           <p className="mx-auto mt-6 max-w-xl font-body text-base leading-relaxed text-neutral-600">
-            The block is live and the room is filling. Read today's lots or print
-            your own listing — the next headline bid could carry your byline.
+            Browse live auctions or list your own item. Join the community and start bidding in real time.
           </p>
           <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
             <Link to="/auctions" className="btn-primary w-full sm:w-auto">
-              Enter the Auction Room
+              Browse Auctions
               <ArrowRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </Link>
             {!user && (
               <Link to="/register" className="btn-secondary w-full sm:w-auto">
-                Print Your Byline
+                Sign Up
               </Link>
             )}
           </div>

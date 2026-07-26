@@ -29,14 +29,13 @@ const RegisterPage = () => {
     <div className="newsprint-texture flex min-h-[calc(100vh-120px)] items-center justify-center bg-paper px-4 py-12 text-ink">
       <div className="w-full max-w-md">
         <div className="hard-shadow-hover border border-ink bg-paper p-8 sm:p-10">
-          {/* Masthead */}
           <div className="mb-8 flex flex-col items-center border-b border-ink pb-8">
             <Logo size={22} />
             <h2 className="mt-5 font-serif text-3xl font-black tracking-tight">
-              Print Your Byline
+              Create Account
             </h2>
             <p className="label-meta mt-2 text-neutral-500">
-              Subscription desk — new accounts
+              Join the bidding community
             </p>
           </div>
 
@@ -52,7 +51,7 @@ const RegisterPage = () => {
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label htmlFor="username" className="label-meta mb-2 block text-neutral-600">
-                Byline (Username)
+                Username
               </label>
               <input
                 type="text"
@@ -93,12 +92,12 @@ const RegisterPage = () => {
               />
             </div>
             <button type="submit" className="btn-primary w-full">
-              Subscribe
+              Create Account
             </button>
           </form>
 
           <p className="mt-8 border-t border-divider pt-6 text-center font-body text-sm text-neutral-600">
-            Already on the masthead?{' '}
+            Already have an account?{' '}
             <Link
               to="/login"
               className="font-semibold text-ink underline decoration-2 decoration-editorial underline-offset-4 transition-colors hover:text-editorial"

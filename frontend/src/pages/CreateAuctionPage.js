@@ -66,14 +66,13 @@ const CreateAuctionPage = () => {
   return (
     <div className="newsprint-texture min-h-screen bg-paper px-4 py-12 text-ink">
       <div className="mx-auto max-w-2xl">
-        {/* Section head */}
         <div className="mb-8 border-b-4 border-double border-ink pb-6 text-center">
-          <p className="label-meta text-neutral-500">Classifieds Desk — Form 7-A</p>
+          <p className="label-meta text-neutral-500">New Listing</p>
           <h1 className="mt-2 font-serif text-4xl font-black tracking-tight lg:text-5xl">
-            File a New Listing
+            Create Auction
           </h1>
           <p className="mt-3 font-body text-sm text-neutral-600">
-            Submit your lot for tomorrow's edition of the live block
+            List your item for auction
           </p>
         </div>
 
@@ -90,7 +89,7 @@ const CreateAuctionPage = () => {
           <form onSubmit={onSubmit} className="space-y-6">
             <div>
               <label htmlFor="title" className="label-meta mb-2 block text-neutral-600">
-                Lot Headline *
+                Title *
               </label>
               <input
                 type="text"
@@ -107,7 +106,7 @@ const CreateAuctionPage = () => {
 
             <div>
               <label htmlFor="description" className="label-meta mb-2 block text-neutral-600">
-                Full Report (Description) *
+                Description *
               </label>
               <textarea
                 id="description"
@@ -115,7 +114,7 @@ const CreateAuctionPage = () => {
                 value={description}
                 onChange={onChange}
                 className="input-newsprint resize-y"
-                placeholder="Describe condition, specifications, and provenance…"
+                placeholder="Describe your item..."
                 rows="4"
                 maxLength="500"
                 required
@@ -125,7 +124,7 @@ const CreateAuctionPage = () => {
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
               <div>
                 <label htmlFor="startingBid" className="label-meta mb-2 block text-neutral-600">
-                  Opening Bid (₹) *
+                  Starting Bid (₹) *
                 </label>
                 <input
                   type="number"
@@ -142,7 +141,7 @@ const CreateAuctionPage = () => {
 
               <div>
                 <label htmlFor="endTime" className="label-meta mb-2 block text-neutral-600">
-                  Press Stop (End Time) *
+                  End Time *
                 </label>
                 <input
                   type="datetime-local"
@@ -159,7 +158,7 @@ const CreateAuctionPage = () => {
 
             <div>
               <label htmlFor="imageUrl" className="label-meta mb-2 block text-neutral-600">
-                Photograph URL *
+                Image URL *
               </label>
               <input
                 type="url"
@@ -176,21 +175,21 @@ const CreateAuctionPage = () => {
                   <div className="halftone pointer-events-none absolute inset-0 z-10 opacity-10" />
                   <img
                     src={imageUrl}
-                    alt="Listing photograph preview"
+                    alt="Listing preview"
                     className="h-full w-full object-cover grayscale"
                     onError={(e) => {
                       e.target.style.display = 'none';
                     }}
                   />
                   <p className="label-meta absolute bottom-0 left-0 z-20 w-full border-t border-ink bg-paper p-2 text-neutral-500">
-                    Fig. Preview — how the photograph will print
+                    Image preview
                   </p>
                 </div>
               )}
             </div>
 
             <button type="submit" className="btn-primary w-full" disabled={loading}>
-              {loading ? 'Filing with the desk…' : 'Publish to the Block'}
+              {loading ? 'Creating...' : 'Create Auction'}
             </button>
           </form>
         </div>

@@ -121,7 +121,7 @@ const AuctionPage = () => {
       <div className="flex min-h-screen items-center justify-center bg-paper text-ink">
         <div className="flex flex-col items-center gap-4 border border-ink bg-paper p-10">
           <div className="h-10 w-10 animate-spin border-4 border-ink border-t-transparent" />
-          <p className="label-meta text-neutral-500">Opening the lot file…</p>
+          <p className="label-meta text-neutral-500">Loading auction...</p>
         </div>
       </div>
     );
@@ -140,10 +140,10 @@ const AuctionPage = () => {
             className="btn-link inline-flex items-center gap-2"
           >
             <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
-            Back to Ledger
+            Back to Auctions
           </Link>
           <p className="label-meta hidden text-neutral-500 sm:block">
-            Lot File — No. {String(auction._id).slice(-6).toUpperCase()}
+            Auction #{String(auction._id).slice(-6).toUpperCase()}
           </p>
         </div>
 
@@ -159,24 +159,24 @@ const AuctionPage = () => {
               />
               <div className="absolute left-4 top-4 z-20">
                 {isAuctionOver ? (
-                  <Badge variant="muted">Lot Closed</Badge>
+                  <Badge variant="muted">Closed</Badge>
                 ) : (
                   <Badge variant="live">
                     <span className="h-1.5 w-1.5 bg-paper" aria-hidden="true" />
-                    Live Bidding
+                    Live
                   </Badge>
                 )}
               </div>
             </div>
             <p className="label-meta border-t border-ink p-3 text-neutral-500">
-              Fig. 1.1 — Photograph as filed by the seller
+              Item image
             </p>
           </div>
 
           {/* Details — 6 cols */}
           <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-6">
             <p className="label-meta mb-3 text-neutral-500">
-              Filed by{' '}
+              Seller:{' '}
               <span className="text-ink">{auction.seller?.username || 'Unknown'}</span>
             </p>
             <h1 className="mb-5 font-serif text-3xl font-black leading-[1.05] tracking-tight sm:text-4xl lg:text-5xl">
@@ -241,14 +241,14 @@ const AuctionPage = () => {
             ) : (
               <div className="border border-ink bg-divider p-6">
                 <h3 className="mb-2 flex items-center gap-2 font-serif text-xl font-bold">
-                  <Trophy size={20} strokeWidth={1.5} aria-hidden="true" /> Lot Concluded
+                  <Trophy size={20} strokeWidth={1.5} aria-hidden="true" /> Auction Ended
                 </h3>
                 <p className="font-body text-sm leading-relaxed text-neutral-700">
-                  Winning byline:{' '}
+                  Winner:{' '}
                   <strong className="text-ink">
                     {auction.highestBidder?.username || 'No winner'}
                   </strong>{' '}
-                  — hammer price{' '}
+                  — final price{' '}
                   <strong className="text-editorial">
                     ₹{auction.currentBid.toLocaleString()}
                   </strong>
@@ -258,9 +258,8 @@ const AuctionPage = () => {
 
             {!user && !isAuctionOver && (
               <p className="label-meta mt-4 text-center text-neutral-500">
-                Subscribers only —{' '}
                 <Link to="/login" className="text-editorial underline decoration-2 underline-offset-4">
-                  sign in
+                  Sign in
                 </Link>{' '}
                 to place a bid
               </p>

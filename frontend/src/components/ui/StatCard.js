@@ -1,12 +1,5 @@
 import React from 'react';
 
-/**
- * Newsprint StatCard — ledger cell. Designed to sit inside a
- * collapsed-border grid (parent supplies border-l/border-t,
- * each cell supplies border-r/border-b).
- *
- * The bordered icon box inverts on hover — mechanical snap, no easing flourish.
- */
 const StatCard = ({ title, value, icon }) => {
   return (
     <div className="group flex items-center gap-4 border-r border-b border-ink bg-paper p-6 transition-colors duration-200 hover:bg-neutral-100">

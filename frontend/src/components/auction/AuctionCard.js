@@ -2,11 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import Badge from '../ui/Badge';
 
-/**
- * Newsprint AuctionCard — a classified lot clipping.
- * Sharp border, halftone-grained grayscale photo (sepia on hover),
- * hard offset shadow lift, mono data ledger at the foot.
- */
 const AuctionCard = ({ auction }) => {
   const isEnded = auction.isFinished || new Date(auction.endTime) <= new Date();
 
@@ -60,7 +55,7 @@ const AuctionCard = ({ auction }) => {
           ) : (
             <Badge variant="live">
               <span className="h-1.5 w-1.5 bg-paper" aria-hidden="true" />
-              Live Bidding
+              Live
             </Badge>
           )}
         </div>
@@ -76,7 +71,7 @@ const AuctionCard = ({ auction }) => {
         </p>
 
         <p className="label-meta mb-4 text-neutral-500">
-          Listed by{' '}
+          Seller:{' '}
           <span className="text-ink">{auction.seller?.username || 'Unknown'}</span>
         </p>
 

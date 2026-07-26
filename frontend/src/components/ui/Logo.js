@@ -1,10 +1,6 @@
 import React from 'react';
 import { Gavel } from 'lucide-react';
 
-/**
- * Newsprint Logo — gavel mark inside a sharp bordered box.
- * Inverted variant flips ink/paper for dark (inverted) sections.
- */
 const Logo = ({ size = 18, inverted = false, className = '' }) => (
     <span
         className={`flex items-center justify-center border transition-colors duration-200 ${inverted

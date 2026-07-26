@@ -1,13 +1,5 @@
 import React from 'react';
 
-/**
- * Newsprint Badge — square-edged status marker.
- *
- * Variants:
- *  - live: editorial red — reserved for breaking/live status only
- *  - ink:  solid black
- *  - line: outlined, neutral
- */
 const VARIANTS = {
     live: 'bg-editorial text-paper border border-editorial',
     ink: 'bg-ink text-paper border border-ink',

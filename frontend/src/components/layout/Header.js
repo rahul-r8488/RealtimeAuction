@@ -4,7 +4,7 @@ import { useAuth } from '../../hooks/useAuth';
 import Logo from '../ui/Logo';
 import { Menu, X } from 'lucide-react';
 
-const EDITION_LINE = 'Vol. 1 — Real-Time Edition — Printed Daily on the Web';
+const EDITION_LINE = 'Live Auctions — Real-Time Bidding Platform';
 
 const navLinkClass = ({ isActive }) =>
   `px-4 py-3 font-sans text-xs font-semibold uppercase tracking-widest transition-colors duration-200 hover:text-editorial ${isActive ? 'text-editorial underline decoration-2 underline-offset-4' : 'text-ink'
@@ -52,15 +52,15 @@ const Header = () => {
           {user ? (
             <>
               <NavLink to="/create" className={navLinkClass}>
-                List Item
+                Sell Item
               </NavLink>
               {user.isAdmin && (
                 <NavLink to="/admin" className={navLinkClass}>
-                  🛡️ Admin Panel
+                  Admin Panel
                 </NavLink>
               )}
               <span className="mx-2 hidden border-l border-ink pl-4 font-mono text-xs uppercase tracking-widest text-neutral-500 lg:inline-block">
-                Byline: <strong className="text-ink">{user.username} {user.isAdmin && '(Admin)'}</strong>
+                <strong className="text-ink">{user.username} {user.isAdmin && '(Admin)'}</strong>
               </span>
               <button
                 onClick={logout}
@@ -113,8 +113,17 @@ const Header = () => {
                   className={navLinkClass}
                   onClick={() => setMenuOpen(false)}
                 >
-                  List Item
+                  Sell Item
                 </NavLink>
+                {user.isAdmin && (
+                  <NavLink
+                    to="/admin"
+                    className={navLinkClass}
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    Admin Panel
+                  </NavLink>
+                )}
                 <button
                   onClick={() => {
                     setMenuOpen(false);

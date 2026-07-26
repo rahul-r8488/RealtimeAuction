@@ -24,14 +24,13 @@ const LoginPage = () => {
     <div className="newsprint-texture flex min-h-[calc(100vh-120px)] items-center justify-center bg-paper px-4 py-12 text-ink">
       <div className="w-full max-w-md">
         <div className="hard-shadow-hover border border-ink bg-paper p-8 sm:p-10">
-          {/* Masthead */}
           <div className="mb-8 flex flex-col items-center border-b border-ink pb-8">
             <Logo size={22} />
             <h2 className="mt-5 font-serif text-3xl font-black tracking-tight">
-              Newsroom Login
+              Sign In
             </h2>
             <p className="label-meta mt-2 text-neutral-500">
-              Present your credentials at the desk
+              Welcome back
             </p>
           </div>
 
@@ -79,12 +78,12 @@ const LoginPage = () => {
           </form>
 
           <p className="mt-8 border-t border-divider pt-6 text-center font-body text-sm text-neutral-600">
-            Not yet a subscriber?{' '}
+            Don't have an account?{' '}
             <Link
               to="/register"
               className="font-semibold text-ink underline decoration-2 decoration-editorial underline-offset-4 transition-colors hover:text-editorial"
             >
-              Print your byline
+              Create one
             </Link>
           </p>
         </div>

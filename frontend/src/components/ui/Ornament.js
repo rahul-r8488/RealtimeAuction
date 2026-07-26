@@ -1,9 +1,5 @@
 import React from 'react';
 
-/**
- * Ornamental section divider — three serif fleurons between rules.
- * Used to separate major sections like a printed broadsheet.
- */
 const Ornament = ({ className = '' }) => (
     <div
         className={`flex items-center justify-center gap-6 py-8 ${className}`.trim()}
