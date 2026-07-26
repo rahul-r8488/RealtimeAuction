@@ -1,100 +1,188 @@
-# Realtime Auction Platform
+# 🔨 Realtime Auction Platform
 
-A comprehensive real-time auction platform enabling users to create, bid, and manage auctions with instant updates and secure authentication.
+A full-stack, real-time auction web application enabling users to list items for auction, place bids live with instant WebSocket updates, track active and completed auctions, and monitor live status dashboards.
 
-## Tech Stack
+---
 
-- **Frontend:** React.js, Tailwind CSS, Socket.IO Client, Axios
-- **Backend:** Node.js, Express.js, MongoDB, Mongoose, Socket.IO, JWT
+## ✨ Features
 
-## Features
+- **⚡ Real-Time Live Bidding**: Bid updates are broadcast instantly via WebSockets (`Socket.IO`). All connected users see live price updates and top bidder changes in real time.
+- **🔐 Secure Authentication**: User signup, login, and session verification powered by `JWT` and `bcryptjs`.
+- **📊 Real-Time Dashboard**: Interactive homepage displaying real-time auction statistics (Live Auctions, Participated, Winning) and live filter tabs.
+- **🏷️ Auction Management**: List new items for bidding with customizable starting prices, detailed descriptions, image previews, and end time limits.
+- **🏁 Automatic Auction Expiration**: Server background process automatically concludes expired auctions and declares the winning bidder.
+- **📱 Responsive Slate Design**: Clean, modern dark-themed user interface optimized for mobile and desktop screens.
 
-- **Live Auction Bidding:** Users can place bids in real time and see instant updates.
-- **User Authentication:** Secure registration, login, and logout for all users.
-- **Auction Management:** Create new auctions, view active and past auctions, and manage your listings.
-- **Responsive UI:** Modern, mobile-friendly design using Tailwind CSS.
-- **Live Countdown:** Real-time timers for auction endings.
+---
 
-## Screenshots
+## 🛠️ Tech Stack
 
-### Homepage
+### **Frontend**
+- **Framework**: React 19 (`react`, `react-dom`)
+- **Routing**: React Router DOM 7 (`react-router-dom`)
+- **Real-Time Communication**: Socket.IO Client 4 (`socket.io-client`)
+- **HTTP Client**: Axios 1 (`axios`)
+- **Icons**: React Icons 5 (`react-icons`)
+- **JWT Helper**: `jwt-decode` 4
 
-![Homepage](frontend/public/images/homepage.png)
+### **Backend**
+- **Runtime**: Node.js & Express 5 (`express`)
+- **Database**: MongoDB Atlas / MongoDB Local via Mongoose 8 (`mongoose`)
+- **Real-Time Engine**: Socket.IO Server 4 (`socket.io`)
+- **Authentication & Security**: JSON Web Tokens (`jsonwebtoken`), Password Hashing (`bcryptjs`), CORS (`cors`)
+- **Serverless / Vercel Integration**: `@vercel/node`
 
-### Add Item for Bid
+---
 
-![Add Item](frontend/public/images/add_item.png)
+## 📁 Project Structure
 
-### Homepage After Bid Created
+```text
+RealtimeAuction/
+├── api/
+│   └── index.js              # Vercel Serverless Function entry point
+├── backend/
+│   ├── config/
+│   │   └── db.js              # MongoDB database connection configuration
+│   ├── controllers/
+│   │   ├── auctionController.js  # Auction creation, retrieval & HTTP bid logic
+│   │   └── authController.js     # User registration & login logic
+│   ├── middleware/
+│   │   └── authMiddleware.js     # JWT authentication middleware
+│   ├── models/
+│   │   ├── Auction.js            # Mongoose Auction schema
+│   │   └── User.js               # Mongoose User schema
+│   ├── routes/
+│   │   ├── auctions.js           # Auction REST API endpoints
+│   │   └── auth.js               # Authentication REST API endpoints
+│   ├── package.json
+│   ├── seedData.js           # Database seeder script
+│   └── server.js              # Express app & Socket.IO server entry point
+├── frontend/
+│   ├── public/
+│   │   └── index.html            # React HTML entry point
+│   ├── src/
+│   │   ├── components/       # UI components (Header, Footer, AuctionCard, etc.)
+│   │   ├── context/          # Auth Context provider
+│   │   ├── hooks/            # Custom hooks
+│   │   ├── pages/            # Page components (HeroPage, HomePage, AuctionPage, etc.)
+│   │   ├── services/         # Axios API client
+│   │   └── App.js
+│   ├── vercel.json           # Frontend SPA rewrite rules
+│   └── package.json
+├── package.json              # Monorepo root package configuration
+├── vercel.json               # Vercel single-project routing & build config
+└── README.md
+```
 
-![Homepage After Bid](frontend/public/images/homepage_after_bid.png)
+---
 
-### User Bidding (Name Displayed)
+## 🚀 Quick Start (Local Setup)
 
-![User Bidding](frontend/public/images/user_bidding.png)
+### Prerequisites
+- **Node.js**: v18.0.0 or higher
+- **MongoDB**: Local MongoDB instance or MongoDB Atlas Connection URI
 
-## How It Works
+---
 
-- **Register/Login:** Users sign up and log in securely.
-- **Create Auction:** Authenticated users can list new items for auction, specifying details and starting price.
-- **Bid in Real Time:** All users see live updates as bids are placed. The highest bid and bidder are instantly visible.
-- **Auction End:** When the timer runs out, the highest bidder wins. Auctions are updated in real time for all users.
+### 1. Backend Setup
 
-## Getting Started
-
-### Backend Setup
+Open a terminal window:
 
 ```bash
 cd backend
 npm install
-npm run dev
 ```
 
-### Frontend Setup
+Create a `.env` file in the `backend/` directory:
+
+```env
+PORT=4000
+MONGO_URI=mongodb://127.0.0.1:27017/auction_db
+JWT_SECRET=your_jwt_secret_key_here
+CLIENT_ORIGIN=http://localhost:3000
+```
+
+Start the backend server:
+
+```bash
+npm run dev
+```
+> Server runs at `http://localhost:4000`
+
+---
+
+### 2. Frontend Setup
+
+Open a second terminal window:
 
 ```bash
 cd frontend
 npm install
+```
+
+Start the React development server:
+
+```bash
 npm start
 ```
+> Frontend application opens at `http://localhost:3000`
 
-## Environment Variables
+---
 
-Create a `.env` file in the backend directory:
+## 🌐 Deploying to Vercel (Single Project Setup)
 
-```
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-PORT=4000
-```
+This repository is pre-configured with a root `vercel.json` and a serverless handler (`api/index.js`) to deploy **both Frontend and Backend as a single Vercel project** under one domain!
 
-## Folder Structure
+### Step-by-Step Vercel Deployment:
 
-```
-backend/
-  ├── config/
-  ├── controllers/
-  ├── middleware/
-  ├── models/
-  ├── routes/
-  └── server.js
+1. **Push your code to GitHub**:
+   ```bash
+   git add .
+   git commit -m "Configure Vercel deployment"
+   git push origin main
+   ```
 
-frontend/
-  ├── src/
-  │   ├── components/
-  │   ├── context/
-  │   ├── hooks/
-  │   ├── pages/
-  │   └── services/
-  └── public/
-      └── images/
-          ├── homepage.png
-          ├── add_item.png
-          ├── homepage_after_bid.png
-          └── user_bidding.png
+2. **Import into Vercel**:
+   - Go to [vercel.com/new](https://vercel.com/new) and import your GitHub repository.
+   - Leave **Framework Preset** as **Other** (Vercel automatically detects `vercel.json`).
 
-README.md
+3. **Add Environment Variables**:
+   - `MONGO_URI`: `your_mongodb_atlas_connection_string`
+   - `JWT_SECRET`: `your_jwt_secret_key`
 
-```
+4. **Click Deploy**:
+   Vercel will build both the React frontend and Express serverless backend into a single deployment URL (e.g. `https://your-project.vercel.app`).
 
+---
 
+## 📚 API Reference
+
+### Authentication Endpoints (`/api/auth`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `POST` | `/api/auth/register` | Public | Register a new user account |
+| `POST` | `/api/auth/login` | Public | Authenticate user & receive JWT token |
+| `GET` | `/api/auth/me` | Private | Fetch logged-in user profile |
+
+### Auction Endpoints (`/api/auctions`)
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/api/auctions` | Public | Fetch all auctions (supports optional `?status=live` filter) |
+| `GET` | `/api/auctions/:id` | Public | Fetch details for a specific auction by ID |
+| `POST` | `/api/auctions` | Private | Create a new auction item |
+| `POST` | `/api/auctions/:id/bid` | Private | Place a bid on an auction via HTTP REST API |
+
+---
+
+## 🔌 WebSockets Reference
+
+| Socket Event | Direction | Description |
+|---|---|---|
+| `joinAuction` | Client ➔ Server | Join socket room for a specific auction ID |
+| `leaveAuction` | Client ➔ Server | Leave socket room for a specific auction ID |
+| `placeBid` | Client ➔ Server | Submit a new bid `{ auctionId, bidAmount, userId }` |
+| `bidUpdate` | Server ➔ Room Client | Broadcast updated auction details to room listeners |
+| `auctionUpdated` | Server ➔ All Clients | Global broadcast to update home page cards in real time |
+| `auctionEnded` | Server ➔ All Clients | Broadcast when an auction timer expires |

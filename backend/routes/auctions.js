@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { getAuctions, getAuctionById, createAuction } = require('../controllers/auctionController');
+const { getAuctions, getAuctionById, createAuction, placeBid } = require('../controllers/auctionController');
 const authMiddleware = require('../middleware/authMiddleware');
 
 // @route   GET api/auctions
@@ -17,5 +17,10 @@ router.get('/:id', getAuctionById);
 // @desc    Create a new auction item
 // @access  Private (requires login)
 router.post('/', authMiddleware, createAuction);
+
+// @route   POST api/auctions/:id/bid
+// @desc    Place a bid on an auction item via HTTP API
+// @access  Private (requires login)
+router.post('/:id/bid', authMiddleware, placeBid);
 
 module.exports = router;

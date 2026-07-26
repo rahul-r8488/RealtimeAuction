@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   NEWSPRINT DESIGN SYSTEM
+   "All the News That's Fit to Print."
+   Stark geometry · high contrast · visible structure
+   ============================================================ */
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-paper text-ink font-body min-h-screen;
+    /* Subtle 4×4px dot grid — simulated newsprint grain */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23111111' fill-opacity='0.04' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+  }
+
+  /* Enforce zero radius globally — stark geometry, no exceptions */
+  * {
+    border-radius: 0 !important;
+  }
+
+  ::selection {
+    @apply bg-ink text-paper;
+  }
+
+  /* Keyboard-only focus: thick ink ring with offset */
+  *:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ---------- Buttons ---------- */
+
+  /* Primary: solid ink, inverts on hover */
+  .btn-primary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 border border-transparent bg-ink px-6 py-3 font-sans text-xs font-semibold uppercase tracking-widest text-paper transition-all duration-200 ease-out hover:border-ink hover:bg-paper hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Secondary: outline, fills on hover */
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 border border-ink bg-transparent px-6 py-3 font-sans text-xs font-semibold uppercase tracking-widest text-ink transition-all duration-200 ease-out hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Ghost: no border, subtle grey wash on hover */
+  .btn-ghost {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 px-4 py-2 font-sans text-xs font-semibold uppercase tracking-widest text-ink transition-colors duration-200 hover:bg-divider;
+  }
+
+  /* Link: text-only, editorial red underline on hover */
+  .btn-link {
+    @apply font-sans text-xs font-semibold uppercase tracking-widest text-ink underline-offset-4 decoration-2 decoration-editorial transition-colors duration-200 hover:underline;
+  }
+
+  /* ---------- Inputs ---------- */
+
+  /* Underline-only input — monospace data entry, grey wash on focus */
+  .input-newsprint {
+    @apply w-full border-0 border-b-2 border-ink bg-transparent px-3 py-2.5 font-mono text-sm text-ink placeholder-neutral-400 transition-colors duration-200 focus:bg-focusbg focus:outline-none;
+    border-radius: 0;
+  }
+
+  /* ---------- Cards & Structure ---------- */
+
+  .card-newsprint {
+    @apply border border-ink bg-paper;
+  }
+
+  /* Hard offset shadow + snap translate on hover — "newspaper cutout" */
+  .hard-shadow-hover {
+    transition: box-shadow 200ms ease-out, transform 200ms ease-out;
+  }
+
+  .hard-shadow-hover:hover {
+    box-shadow: 4px 4px 0 0 #111111;
+    transform: translate(-2px, -2px);
+  }
+
+  /* Fine graph-paper overlay for major sections */
+  .newsprint-texture {
+    position: relative;
+  }
+
+  .newsprint-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(0deg, transparent 98%, rgba(0, 0, 0, 0.02) 100%),
+      linear-gradient(90deg, transparent 98%, rgba(0, 0, 0, 0.02) 100%);
+    background-size: 3px 3px;
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Halftone dot pattern for image placeholders */
+  .halftone {
+    background-image: radial-gradient(#000 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  /* Uppercase micro-label — metadata, kickers, captions */
+  .label-meta {
+    @apply font-mono text-xs uppercase tracking-widest;
+  }
+
+  /* Massive drop cap for editorial paragraphs */
+  .drop-cap::first-letter {
+    @apply float-left mr-3 font-serif text-7xl font-black leading-[0.8] text-ink;
+  }
+}
+
+@layer utilities {
+  .sharp-corners {
+    border-radius: 0 !important;
+  }
+}
+
+/* Newspaper scrollbar — thin ink on paper */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f9f9f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}

@@ -10,7 +10,7 @@ const Auction = require('./models/Auction');
 connectDB();
 
 const app = express();
-app.use(cors());
+app.use(cors({ origin: process.env.CLIENT_ORIGIN || '*' }));
 app.use(express.json());
 
 // API Routes
@@ -19,15 +19,19 @@ app.use('/api/auctions', require('./routes/auctions'));
 
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: { origin: "http://localhost:3000", methods: ["GET", "POST"] }
+  cors: { origin: process.env.CLIENT_ORIGIN || '*', methods: ["GET", "POST"] }
 });
 
-// Simplified WebSocket Logic
+// WebSocket Realtime Bidding Logic
 io.on('connection', (socket) => {
   console.log('User connected:', socket.id);
 
   socket.on('joinAuction', (auctionId) => {
-    socket.join(auctionId);
+    if (auctionId) socket.join(auctionId);
+  });
+
+  socket.on('leaveAuction', (auctionId) => {
+    if (auctionId) socket.leave(auctionId);
   });
 
   socket.on('placeBid', async ({ auctionId, bidAmount, userId }) => {
@@ -36,6 +40,14 @@ io.on('connection', (socket) => {
       if (!auction || auction.isFinished) {
         return socket.emit('error', 'Auction has ended or does not exist.');
       }
+
+      if (new Date(auction.endTime) <= new Date()) {
+        auction.isFinished = true;
+        await auction.save();
+        io.emit('auctionEnded', { auctionId: auction._id, winner: auction.highestBidder });
+        return socket.emit('error', 'Auction has expired.');
+      }
+
       if (bidAmount <= auction.currentBid) {
         return socket.emit('error', 'Bid must be higher than current bid.');
       }
@@ -44,7 +56,6 @@ io.on('connection', (socket) => {
       auction.currentBid = bidAmount;
       auction.highestBidder = userId;
       
-      // Add bid to history
       auction.bids.push({
         user: userId,
         amount: bidAmount,
@@ -54,12 +65,16 @@ io.on('connection', (socket) => {
       await auction.save();
 
       const updatedAuction = await Auction.findById(auctionId)
+        .populate('seller', 'username')
         .populate('highestBidder', 'username')
         .populate('bids.user', 'username');
       
+      // Emit to specific auction room and broadcast globally to homepage listeners
       io.to(auctionId).emit('bidUpdate', updatedAuction);
+      io.emit('auctionUpdated', updatedAuction);
 
     } catch (error) {
+      console.error('Socket placeBid error:', error);
       socket.emit('error', 'Error placing bid.');
     }
   });
@@ -69,17 +84,22 @@ io.on('connection', (socket) => {
   });
 });
 
-// Check for ended auctions every 30 seconds
+// Check for ended auctions every 15 seconds
 setInterval(async () => {
-  const now = new Date();
-  const endedAuctions = await Auction.find({ endTime: { $lte: now }, isFinished: false });
-  
-  for (const auction of endedAuctions) {
-    auction.isFinished = true;
-    await auction.save();
-    io.emit('auctionEnded', { auctionId: auction._id, winner: auction.highestBidder });
+  try {
+    const now = new Date();
+    const endedAuctions = await Auction.find({ endTime: { $lte: now }, isFinished: false })
+      .populate('highestBidder', 'username');
+    
+    for (const auction of endedAuctions) {
+      auction.isFinished = true;
+      await auction.save();
+      io.emit('auctionEnded', { auctionId: auction._id, winner: auction.highestBidder });
+    }
+  } catch (err) {
+    console.error('Error checking ended auctions:', err.message);
   }
-}, 30000);
+}, 15000);
 
 const PORT = process.env.PORT || 4000;
 server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
