@@ -54,8 +54,13 @@ const Header = () => {
               <NavLink to="/create" className={navLinkClass}>
                 List Item
               </NavLink>
+              {user.isAdmin && (
+                <NavLink to="/admin" className={navLinkClass}>
+                  🛡️ Admin Panel
+                </NavLink>
+              )}
               <span className="mx-2 hidden border-l border-ink pl-4 font-mono text-xs uppercase tracking-widest text-neutral-500 lg:inline-block">
-                Byline: <strong className="text-ink">{user.username}</strong>
+                Byline: <strong className="text-ink">{user.username} {user.isAdmin && '(Admin)'}</strong>
               </span>
               <button
                 onClick={logout}

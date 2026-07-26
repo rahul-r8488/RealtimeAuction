@@ -55,3 +55,47 @@ exports.getMe = async (req, res) => {
         res.status(500).send('Server Error');
     }
 };
+
+// GET all users (Admin only)
+exports.getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find().select('-password').sort({ createdAt: -1 });
+    res.json(users);
+  } catch (err) {
+    console.error('getAllUsers error:', err.message);
+    res.status(500).send('Server Error');
+  }
+};
+
+// DELETE a user (Admin only)
+exports.deleteUser = async (req, res) => {
+  try {
+    if (req.params.id === req.user.id) {
+      return res.status(400).json({ msg: 'Cannot delete your own admin account.' });
+    }
+    await User.findByIdAndDelete(req.params.id);
+    res.json({ msg: 'User deleted successfully', id: req.params.id });
+  } catch (err) {
+    console.error('deleteUser error:', err.message);
+    res.status(500).send('Server Error');
+  }
+};
+
+// TOGGLE Admin role for a user (Admin only)
+exports.toggleAdminRole = async (req, res) => {
+  try {
+    if (req.params.id === req.user.id) {
+      return res.status(400).json({ msg: 'Cannot modify your own admin role.' });
+    }
+    const user = await User.findById(req.params.id);
+    if (!user) return res.status(404).json({ msg: 'User not found' });
+
+    user.isAdmin = !user.isAdmin;
+    await user.save();
+
+    res.json({ msg: `Updated ${user.username}'s admin status to ${user.isAdmin}`, user });
+  } catch (err) {
+    console.error('toggleAdminRole error:', err.message);
+    res.status(500).send('Server Error');
+  }
+};

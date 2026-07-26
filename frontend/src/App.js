@@ -9,6 +9,7 @@ import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import AuctionPage from './pages/AuctionPage';
 import CreateAuctionPage from './pages/CreateAuctionPage';
+import AdminPage from './pages/AdminPage';
 
 const AppLayout = () => {
   const location = useLocation();
@@ -25,6 +26,7 @@ const AppLayout = () => {
           <Route path="/register" element={<RegisterPage />} />
           <Route path="/auctions/:id" element={<AuctionPage />} />
           <Route path="/create" element={<CreateAuctionPage />} />
+          <Route path="/admin" element={<AdminPage />} />
         </Routes>
       </main>
       <Footer />

@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const { getAuctions, getAuctionById, createAuction, placeBid } = require('../controllers/auctionController');
-const authMiddleware = require('../middleware/authMiddleware');
+const { getAuctions, getAuctionById, createAuction, placeBid, deleteAuction, endAuction, updateAuction } = require('../controllers/auctionController');
+const { authMiddleware } = require('../middleware/authMiddleware');
 
 // @route   GET api/auctions
 // @desc    Get all active auctions
@@ -22,5 +22,20 @@ router.post('/', authMiddleware, createAuction);
 // @desc    Place a bid on an auction item via HTTP API
 // @access  Private (requires login)
 router.post('/:id/bid', authMiddleware, placeBid);
+
+// @route   PUT api/auctions/:id
+// @desc    Update an auction item (Admin or Seller only)
+// @access  Private
+router.put('/:id', authMiddleware, updateAuction);
+
+// @route   DELETE api/auctions/:id
+// @desc    Delete an auction item (Admin or Seller only)
+// @access  Private
+router.delete('/:id', authMiddleware, deleteAuction);
+
+// @route   POST api/auctions/:id/end
+// @desc    End an auction immediately (Admin or Seller only)
+// @access  Private
+router.post('/:id/end', authMiddleware, endAuction);
 
 module.exports = router;

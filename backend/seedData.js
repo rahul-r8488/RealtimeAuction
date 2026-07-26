@@ -16,14 +16,24 @@ const seedDB = async () => {
     // Create a demo user
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash('password123', salt);
+    const adminHashedPassword = await bcrypt.hash('admin123', salt);
 
     const user = await User.create({
       username: 'AuctionMaster',
       email: 'demo@auction.com',
       password: hashedPassword,
+      isAdmin: false,
+    });
+
+    const adminUser = await User.create({
+      username: 'AdminDesk',
+      email: 'admin@auction.com',
+      password: adminHashedPassword,
+      isAdmin: true,
     });
 
     console.log('Demo user created:', user.username);
+    console.log('Admin user created:', adminUser.username);
 
     // Create sample auctions expiring in 2027
     const sampleAuctions = [

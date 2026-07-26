@@ -138,3 +138,98 @@ exports.placeBid = async (req, res) => {
     res.status(500).json({ msg: 'Server Error' });
   }
 };
+
+// DELETE an auction lot (Admin or seller only)
+exports.deleteAuction = async (req, res) => {
+  try {
+    const auction = await Auction.findById(req.params.id);
+    if (!auction) return res.status(404).json({ msg: 'Auction not found' });
+
+    const User = require('../models/User');
+    const currentUser = await User.findById(req.user.id);
+
+    const isSeller = auction.seller.toString() === req.user.id;
+    const isAdmin = currentUser && currentUser.isAdmin;
+
+    if (!isSeller && !isAdmin) {
+      return res.status(403).json({ msg: 'Not authorized to delete this auction' });
+    }
+
+    await Auction.findByIdAndDelete(req.params.id);
+    res.json({ msg: 'Auction deleted successfully', id: req.params.id });
+  } catch (err) {
+    console.error('deleteAuction error:', err.message);
+    res.status(500).json({ msg: 'Server Error' });
+  }
+};
+
+// END an auction immediately (Admin or seller only)
+exports.endAuction = async (req, res) => {
+  try {
+    const auction = await Auction.findById(req.params.id);
+    if (!auction) return res.status(404).json({ msg: 'Auction not found' });
+
+    const User = require('../models/User');
+    const currentUser = await User.findById(req.user.id);
+
+    const isSeller = auction.seller.toString() === req.user.id;
+    const isAdmin = currentUser && currentUser.isAdmin;
+
+    if (!isSeller && !isAdmin) {
+      return res.status(403).json({ msg: 'Not authorized to end this auction' });
+    }
+
+    auction.isFinished = true;
+    auction.endTime = new Date();
+    await auction.save();
+
+    const updatedAuction = await Auction.findById(req.params.id)
+      .populate('seller', 'username')
+      .populate('highestBidder', 'username')
+      .populate('bids.user', 'username');
+
+    res.json(updatedAuction);
+  } catch (err) {
+    console.error('endAuction error:', err.message);
+    res.status(500).json({ msg: 'Server Error' });
+  }
+};
+
+// UPDATE an auction (Admin or seller can edit all fields)
+exports.updateAuction = async (req, res) => {
+  try {
+    const auction = await Auction.findById(req.params.id);
+    if (!auction) return res.status(404).json({ msg: 'Auction not found' });
+
+    const User = require('../models/User');
+    const currentUser = await User.findById(req.user.id);
+
+    const isSeller = auction.seller.toString() === req.user.id;
+    const isAdmin = currentUser && currentUser.isAdmin;
+
+    if (!isSeller && !isAdmin) {
+      return res.status(403).json({ msg: 'Not authorized to edit this auction' });
+    }
+
+    const { title, description, startingBid, currentBid, imageUrl, endTime } = req.body;
+
+    if (title !== undefined) auction.title = title;
+    if (description !== undefined) auction.description = description;
+    if (startingBid !== undefined) auction.startingBid = Number(startingBid);
+    if (currentBid !== undefined) auction.currentBid = Number(currentBid);
+    if (imageUrl !== undefined) auction.imageUrl = imageUrl;
+    if (endTime !== undefined) auction.endTime = new Date(endTime);
+
+    await auction.save();
+
+    const updatedAuction = await Auction.findById(req.params.id)
+      .populate('seller', 'username')
+      .populate('highestBidder', 'username')
+      .populate('bids.user', 'username');
+
+    res.json(updatedAuction);
+  } catch (err) {
+    console.error('updateAuction error:', err.message);
+    res.status(500).json({ msg: 'Server Error' });
+  }
+};
