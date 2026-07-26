@@ -4,45 +4,78 @@ const jwt = require('jsonwebtoken');
 
 exports.register = async (req, res) => {
   const { username, email, password } = req.body;
-  try {
-    let user = await User.findOne({ email });
-    if (user) return res.status(400).json({ msg: 'User already exists' });
+  if (!username || !email || !password) {
+    return res.status(400).json({ msg: 'Please provide username, email, and password.' });
+  }
 
-    user = new User({ username, email, password });
+  const cleanEmail = email.trim().toLowerCase();
+  const cleanUsername = username.trim();
+
+  try {
+    const existingEmail = await User.findOne({ email: cleanEmail });
+    if (existingEmail) {
+      return res.status(400).json({ msg: 'Email address is already registered. Please log in.' });
+    }
+
+    const existingUsername = await User.findOne({ username: { $regex: new RegExp(`^${cleanUsername}$`, 'i') } });
+    if (existingUsername) {
+      return res.status(400).json({ msg: 'Username is already taken. Please choose another.' });
+    }
 
     const salt = await bcrypt.genSalt(10);
-    user.password = await bcrypt.hash(password, salt);
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    const user = new User({
+      username: cleanUsername,
+      email: cleanEmail,
+      password: hashedPassword,
+    });
 
     await user.save();
 
     const payload = { user: { id: user.id } };
-    jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '5h' }, (err, token) => {
+    jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' }, (err, token) => {
       if (err) throw err;
       res.json({ token });
     });
   } catch (err) {
-    console.error(err.message);
-    res.status(500).send('Server error');
+    console.error('Register error:', err.message);
+    res.status(500).send('Server error during registration');
   }
 };
 
 exports.login = async (req, res) => {
   const { email, password } = req.body;
+  if (!email || !password) {
+    return res.status(400).json({ msg: 'Please provide email/username and password.' });
+  }
+
+  const cleanInput = email.trim();
+  const cleanEmail = cleanInput.toLowerCase();
+
   try {
-    let user = await User.findOne({ email });
-    if (!user) return res.status(400).json({ msg: 'Invalid credentials' });
+    // Support logging in via Email OR Username
+    let user = await User.findOne({
+      $or: [
+        { email: cleanEmail },
+        { username: cleanInput },
+        { username: cleanEmail }
+      ]
+    });
+
+    if (!user) return res.status(400).json({ msg: 'Invalid credentials. User not found.' });
 
     const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) return res.status(400).json({ msg: 'Invalid credentials' });
+    if (!isMatch) return res.status(400).json({ msg: 'Invalid credentials. Incorrect password.' });
 
     const payload = { user: { id: user.id } };
-    jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '5h' }, (err, token) => {
+    jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: '7d' }, (err, token) => {
       if (err) throw err;
       res.json({ token });
     });
   } catch (err) {
-    console.error(err.message);
-    res.status(500).send('Server error');
+    console.error('Login error:', err.message);
+    res.status(500).send('Server error during login');
   }
 };
 
