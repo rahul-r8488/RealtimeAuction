@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import api from '../services/api';
 import Logo from '../components/ui/Logo';
 import Badge from '../components/ui/Badge';
 import Ticker from '../components/ui/Ticker';
@@ -48,6 +49,27 @@ const HeroPage = () => {
   const { user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [featuredAuction, setFeaturedAuction] = useState(null);
+  const [featuredLoading, setFeaturedLoading] = useState(true);
+
+  useEffect(() => {
+    let isMounted = true;
+
+    api.get('/auctions?status=live')
+      .then(({ data }) => {
+        if (isMounted) setFeaturedAuction(data[0] || null);
+      })
+      .catch((error) => {
+        console.error('Failed to load featured auction:', error);
+      })
+      .finally(() => {
+        if (isMounted) setFeaturedLoading(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-paper text-ink">
@@ -241,31 +263,46 @@ const HeroPage = () => {
 
             <div className="p-6">
               <h2 className="label-meta text-neutral-500">Featured Item</h2>
-              <div className="hard-shadow-hover mt-4 border border-ink bg-paper">
-                <div className="relative aspect-[4/3] overflow-hidden border-b border-ink bg-neutral-200">
-                  <div className="halftone pointer-events-none absolute inset-0 z-10 opacity-10" />
-                  <img
-                    src="/images/hero_artwork.png"
-                    alt="Featured auction item"
-                    className="h-full w-full object-cover grayscale transition-all duration-300 hover:sepia-[50%]"
-                    onError={(e) => {
-                      e.target.style.display = 'none';
-                    }}
-                  />
-                  <div className="absolute left-3 top-3 z-20">
-                    <Badge variant="live">Featured</Badge>
+              {featuredAuction ? (
+                <Link
+                  to={`/auctions/${featuredAuction._id}`}
+                  className="hard-shadow-hover group mt-4 block border border-ink bg-paper"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden border-b border-ink bg-neutral-200">
+                    <div className="halftone pointer-events-none absolute inset-0 z-10 opacity-10" />
+                    <img
+                      src={featuredAuction.imageUrl}
+                      alt={featuredAuction.title}
+                      className="h-full w-full object-cover grayscale transition-all duration-300 group-hover:scale-105 group-hover:sepia-[50%]"
+                    />
+                    <div className="absolute left-3 top-3 z-20">
+                      <Badge variant="live">Featured</Badge>
+                    </div>
                   </div>
-                </div>
-                <div className="p-4">
+                  <div className="p-4">
+                    <p className="truncate font-serif text-lg font-bold leading-snug">
+                      {featuredAuction.title}
+                    </p>
+                    <p className="label-meta mt-2 text-neutral-500">
+                      Current bid:
+                      <span className="text-editorial">
+                        {' '}₹{featuredAuction.currentBid.toLocaleString('en-IN')}
+                      </span>
+                    </p>
+                  </div>
+                </Link>
+              ) : (
+                <div className="mt-4 border border-ink bg-paper p-4">
                   <p className="font-serif text-lg font-bold leading-snug">
-                    Featured Collection
+                    {featuredLoading ? 'Loading featured item…' : 'No live auctions yet'}
                   </p>
-                  <p className="label-meta mt-2 text-neutral-500">
-                    Current highest bid:
-                    <span className="text-editorial"> ₹45,000</span>
-                  </p>
+                  {!featuredLoading && (
+                    <Link to="/auctions" className="label-meta mt-2 inline-block text-editorial underline">
+                      Browse all auctions
+                    </Link>
+                  )}
                 </div>
-              </div>
+              )}
             </div>
           </aside>
         </div>

@@ -44,17 +44,47 @@ const AuctionPage = () => {
       setTimeout(() => setError(''), 4000);
     });
 
-    const timer = setInterval(updateTimeLeft, 1000);
-
     return () => {
       newSocket.emit('leaveAuction', id);
       newSocket.off('bidUpdate');
       newSocket.off('auctionEnded');
       newSocket.off('error');
       newSocket.disconnect();
-      clearInterval(timer);
     };
   }, [id]);
+
+  useEffect(() => {
+    if (!auction) return undefined;
+
+    const updateTimeLeft = () => {
+      const endTime = new Date(auction.endTime);
+      if (Number.isNaN(endTime.getTime())) {
+        setTimeLeft('Unavailable');
+        return;
+      }
+
+      const difference = endTime.getTime() - Date.now();
+      if (difference <= 0 || auction.isFinished) {
+        setTimeLeft('Closed');
+        return;
+      }
+
+      const totalSeconds = Math.floor(difference / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      const clock = [hours, minutes, seconds]
+        .map((part) => String(part).padStart(2, '0'))
+        .join(':');
+
+      setTimeLeft(days > 0 ? `${days}d ${clock}` : clock);
+    };
+
+    updateTimeLeft();
+    const timer = setInterval(updateTimeLeft, 1000);
+    return () => clearInterval(timer);
+  }, [auction?.endTime, auction?.isFinished]);
 
   const fetchAuction = async () => {
     try {
@@ -62,27 +92,6 @@ const AuctionPage = () => {
       setAuction(res.data);
     } catch (err) {
       setError('Auction not found.');
-    }
-  };
-
-  const updateTimeLeft = () => {
-    if (!auction) return;
-
-    const difference = +new Date(auction.endTime) - +new Date();
-    if (difference > 0 && !auction.isFinished) {
-      const hours = String(
-        Math.floor((difference / (1000 * 60 * 60)) % 24)
-      ).padStart(2, '0');
-      const minutes = String(
-        Math.floor((difference / 1000 / 60) % 60)
-      ).padStart(2, '0');
-      const seconds = String(Math.floor((difference / 1000) % 60)).padStart(
-        2,
-        '0'
-      );
-      setTimeLeft(`${hours}:${minutes}:${seconds}`);
-    } else {
-      setTimeLeft('Closed');
     }
   };
 
