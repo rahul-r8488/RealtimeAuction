@@ -1,0 +1,80 @@
+const createSampleAuctions = (seller) => {
+  const daysFromNow = (days) => new Date(Date.now() + days * 24 * 60 * 60 * 1000);
+
+  return [
+    {
+      title: 'Vintage Rolex Submariner 1978',
+      description: 'Rare reference 1680 vintage Rolex Submariner with ghost bezel and original tritium dial. Full service history included.',
+      startingBid: 45000,
+      currentBid: 52000,
+      seller,
+      imageUrl: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80',
+      endTime: daysFromNow(30),
+    },
+    {
+      title: 'Apple MacBook Pro M3 Max 16"',
+      description: 'Top-tier workstation with 64GB Unified Memory and 2TB SSD storage. Space Black finish, factory sealed.',
+      startingBid: 120000,
+      currentBid: 145000,
+      seller,
+      imageUrl: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&auto=format&fit=crop&q=80',
+      endTime: daysFromNow(35),
+    },
+    {
+      title: 'Sony Alpha A7 IV Full-Frame Camera',
+      description: '33MP full-frame mirrorless camera paired with 24-70mm f/2.8 GM Lens. Brand new condition with original packaging.',
+      startingBid: 85000,
+      currentBid: 98000,
+      seller,
+      imageUrl: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&auto=format&fit=crop&q=80',
+      endTime: daysFromNow(40),
+    },
+    {
+      title: '1967 Gibson Les Paul Custom Vintage Guitar',
+      description: 'Authentic 1967 Gibson Les Paul Custom in Ebony finish. Gold hardware, original PAF pickups, includes original hard shell case.',
+      startingBid: 180000,
+      currentBid: 210000,
+      seller,
+      imageUrl: 'https://images.unsplash.com/photo-1550985616-10810253b84d?w=800&auto=format&fit=crop&q=80',
+      endTime: daysFromNow(45),
+    },
+    {
+      title: 'Leica M11 Rangefinder Camera (Silver Chrome)',
+      description: '60MP full-frame BSI CMOS sensor with Triple Resolution Technology. Iconic M design with brass top plate.',
+      startingBid: 250000,
+      currentBid: 275000,
+      seller,
+      imageUrl: 'https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&auto=format&fit=crop&q=80',
+      endTime: daysFromNow(50),
+    },
+    {
+      title: 'Herman Miller Eames Lounge Chair & Ottoman',
+      description: 'Original Walnut veneer edition upholstered in premium black leather. Pristine collector condition with certificate of authenticity.',
+      startingBid: 95000,
+      currentBid: 110000,
+      seller,
+      imageUrl: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&auto=format&fit=crop&q=80',
+      endTime: daysFromNow(55),
+    },
+    {
+      title: 'Rare Custom Mechanical Keyboard (Solid Brass)',
+      description: 'Custom CNC milled solid brass chassis with lubricated Holy Panda switches and hand-sculpted artisan keycaps.',
+      startingBid: 35000,
+      currentBid: 42000,
+      seller,
+      imageUrl: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=800&auto=format&fit=crop&q=80',
+      endTime: daysFromNow(60),
+    },
+    {
+      title: 'Porsche 911 Turbo S Chronograph Watch',
+      description: 'Limited edition Porsche Design titanium flyback chronograph. Engineered to match the instrument cluster of the 911 Turbo S.',
+      startingBid: 115000,
+      currentBid: 130000,
+      seller,
+      imageUrl: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&auto=format&fit=crop&q=80',
+      endTime: daysFromNow(65),
+    },
+  ];
+};
+
+module.exports = createSampleAuctions;
