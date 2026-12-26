@@ -109,6 +109,14 @@ npm run dev
 ```
 > Server runs at `http://localhost:4000`
 
+To add the sample auctions, first register a user (the sample listings use that account as their seller), then run:
+
+```bash
+npm run seed
+```
+
+The seeder requires `MONGO_URI` in `backend/.env`, preserves existing listings, and skips sample listings that are already present.
+
 ---
 
 ### 2. Frontend Setup
