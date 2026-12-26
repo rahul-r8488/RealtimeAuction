@@ -1,9 +1,31 @@
 const mongoose = require('mongoose');
 const Auction = require('../models/Auction');
+const User = require('../models/User');
+const createSampleAuctions = require('../data/sampleAuctions');
+
+const seedAuctionsIfEmpty = async () => {
+  if (await Auction.exists({})) return;
+
+  const firstUser = await User.findOne().sort({ createdAt: 1 }).select('_id');
+  const sellerId = firstUser?._id || new mongoose.Types.ObjectId();
+  const sampleAuctions = createSampleAuctions(sellerId);
+
+  await Auction.bulkWrite(
+    sampleAuctions.map((auction) => ({
+      updateOne: {
+        filter: { title: auction.title },
+        update: { $setOnInsert: auction },
+        upsert: true,
+      },
+    }))
+  );
+};
 
 // GET auctions (support optional status query param or fetch all)
 exports.getAuctions = async (req, res) => {
   try {
+    await seedAuctionsIfEmpty();
+
     const query = {};
     if (req.query.status === 'live') {
       query.isFinished = false;

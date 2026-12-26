@@ -78,6 +78,8 @@ RealtimeAuction/
 
 ## 🚀 Quick Start (Local Setup)
 
+When the auction database is empty, the first request to the auctions API automatically adds eight sample listings. Existing listings are never cleared or replaced.
+
 ### Prerequisites
 - **Node.js**: v18.0.0 or higher
 - **MongoDB**: Local MongoDB instance or MongoDB Atlas Connection URI
